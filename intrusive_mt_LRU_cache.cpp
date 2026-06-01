@@ -7,8 +7,6 @@
 
 using namespace std;
 
-using namespace std;
-
 class Node{
     public:
         Node *next;
@@ -268,11 +266,11 @@ void thread_loop(const int command_count){
     }
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     // srand(69);
     srand(time(NULL));
 
-    const int command_count = 10000;
+    const int command_count = stoi(argv[1]);
     cout << "Setting up value mutex pairs." << endl;
     for (int i = 0; i < command_count/10; i++) {
         kv_vect.emplace_back(-1, make_unique<mutex>());
@@ -280,7 +278,7 @@ int main() {
 
     cout << "Value mutex pairs set up." << endl;
 
-    int shard_count = 1;
+    int shard_count = stoi(argv[2]);
     int cap = command_count / 10;
 
     lru_cache = new Cache(shard_count, cap);
